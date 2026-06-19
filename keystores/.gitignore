@@ -1,0 +1,7 @@
+# Ignore all files in this directory
+*
+# Except this file and .gitkeep
+!.gitignore
+!.gitkeep
+# If you want to commit a specific keystore (not recommended), add an exception:
+# !release.keystore
