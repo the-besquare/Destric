@@ -24,7 +24,10 @@ export function LoginForm() {
   const onSubmit = async (data: any) => {
     setGlobalError(null);
     try {
-      await authService.login(data.email, data.password);
+      const response = await authService.handleSignIn({ usernameOrEmail: data.email, password: data.password });
+      if (!response.success) {
+        setGlobalError(response.error || 'Login failed');
+      }
     } catch (error: any) {
       setGlobalError(error.message);
     }
@@ -33,7 +36,10 @@ export function LoginForm() {
   const handleGoogleLogin = async () => {
     setGlobalError(null);
     try {
-      await authService.loginWithGoogle();
+      const response = await authService.handleGoogleSignIn();
+      if (!response.success) {
+        setGlobalError(response.error || 'Google sign-in failed');
+      }
     } catch (error: any) {
       setGlobalError(error.message);
     }

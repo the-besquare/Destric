@@ -45,3 +45,12 @@ If you want to manage the `android` folder yourself:
 1. Run `npx expo prebuild`.
 2. Place your `release.keystore` in `android/app/`.
 3. Configure `android/app/build.gradle` with your signing configurations.
+
+## Firebase Configuration (Optional)
+
+Since your project uses Firebase, you may need to add native configuration for Android:
+
+1. Download `google-services.json` from your Firebase Console.
+2. Place it in the root directory of your project.
+3. It is already configured in `app.json` under `expo.android.googleServicesFile`.
+4. Ensure you add `google-services.json` to your `.gitignore` if it contains sensitive info (though it's generally safe to commit for client apps, some prefer not to).
